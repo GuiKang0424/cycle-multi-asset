@@ -1,0 +1,94 @@
+# Fixed parameters — do not optimize on full sample (anti-overfitting).
+
+universe:
+  index_symbol: "000300"
+  bond_etf: "511010"
+  benchmark_etf: "510300"
+
+dates:
+  default_start: "2015-01-01"
+  default_end: null
+  in_sample_end: "2018-12-31"
+  oos_start: "2019-01-01"
+  financial_lag_days: 45
+  financial_fallback_lag_days: 90
+
+regime:
+  macro_windows: [63, 126, 252]
+  spectral_weight: 0.15
+  macro_weight: 0.45
+  market_weight: 0.40
+
+portfolio:
+  target_holdings: 30
+  min_industries: 8
+  max_per_industry: 4
+  max_industry_weight: 0.25
+  max_single_weight_initial: 0.05
+  max_single_weight_after_add: 0.07
+  vol_target: 0.12
+  vol_scale_factor: 0.9
+
+trade_mode_check_days:
+  left: 20
+  right: 5
+  blend: 10
+
+min_days_between_trades:
+  left: 15
+  right: 5
+  blend: 10
+
+rebalance_thresholds:
+  left:
+    allocation_drift: 0.10
+    turnover: 0.20
+    single_weight_drift: 0.04
+  right:
+    allocation_drift: 0.06
+    turnover: 0.12
+    single_weight_drift: 0.02
+  blend:
+    allocation_drift: 0.08
+    turnover: 0.15
+    single_weight_drift: 0.03
+
+left_hold_rank_soft: 40
+left_hold_rank_hard: 50
+left_full_review_days: 60
+
+allocation:
+  risk_on_stock: 0.80
+  risk_on_bond: 0.15
+  risk_on_cash: 0.05
+  neutral_stock: 0.50
+  neutral_bond: 0.45
+  neutral_cash: 0.05
+  risk_off_stock: 0.20
+  risk_off_bond: 0.75
+  risk_off_cash: 0.05
+
+risk:
+  left_stop_loss_pct: -0.12
+  left_stop_atr_mult: 2.5
+  left_time_stop_days: 120
+  right_stop_loss_pct: -0.06
+  right_stop_below_breakout_pct: -0.02
+  right_trailing_gain_trigger: 0.08
+  right_trailing_drawdown: 0.04
+  right_add_size_pct: 0.50
+  breakout_lookback: 55
+  volume_ratio_min: 1.2
+  add_max_vs_breakout: 0.05
+  add_max_single_day_gain: 0.08
+  add_forbid_vs_entry: 0.10
+  add_forbid_vs_breakout: 0.08
+
+costs:
+  commission: 0.00025
+  stamp_tax_sell: 0.001
+  slippage: 0.0005
+
+walk_forward:
+  train_years: 5
+  test_years: 1

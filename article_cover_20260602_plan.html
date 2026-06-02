@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>周期驱动股债配置 · 信息封面</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #e8ecf1;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .shell { max-width: 1600px; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FAFBFC"/>
+          <stop offset="100%" stop-color="#F1F5F9"/>
+        </linearGradient>
+        <linearGradient id="topBar" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#0891B2"/>
+          <stop offset="100%" stop-color="#06B6D4"/>
+        </linearGradient>
+        <linearGradient id="thesisBg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ECFEFF"/>
+          <stop offset="100%" stop-color="#E0F2FE"/>
+        </linearGradient>
+        <filter id="sh" x="-8%" y="-8%" width="116%" height="116%">
+          <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0e7490" flood-opacity="0.08"/>
+        </filter>
+      </defs>
+
+      <rect width="1600" height="900" fill="url(#bgGrad)"/>
+      <circle cx="1480" cy="120" r="180" fill="#0891B2" opacity="0.05"/>
+      <circle cx="120" cy="780" r="140" fill="#8B5CF6" opacity="0.05"/>
+
+      <!-- 顶栏 -->
+      <rect x="0" y="48" width="1600" height="10" fill="url(#topBar)"/>
+      <text x="80" y="42" font-size="13" fill="#94A3B8">来源 · cycle-multi-asset 回测方案 · 沪深300 + 511010</text>
+
+      <!-- 标题 -->
+      <text x="80" y="118" font-size="48" font-weight="700" fill="#0F172A">周期驱动股债配置</text>
+      <text x="80" y="162" font-size="26" fill="#475569">多周期滚动回测 · 左价值 / 右突破 · 行业分散</text>
+
+      <!-- thesis -->
+      <rect x="80" y="210" width="1440" height="72" rx="12" fill="url(#thesisBg)" stroke="#67E8F9" stroke-width="1.5"/>
+      <text x="110" y="242" font-size="14" font-weight="600" fill="#8B5CF6">核心结论</text>
+      <text x="110" y="268" font-size="26" font-weight="600" fill="#0E7490">
+        用周期切换交易模式与股债权重，PIT 数据 + T+1 成交，在控回撤下穿越牛熊
+      </text>
+
+      <!-- 五柱卡片 -->
+      <g filter="url(#sh)">
+        <!-- ① -->
+        <rect x="80" y="320" width="280" height="520" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <rect x="80" y="320" width="280" height="8" rx="4" fill="#0891B2"/>
+        <circle cx="130" cy="375" r="26" fill="#ECFEFF" stroke="#0891B2" stroke-width="2"/>
+        <text x="130" y="383" text-anchor="middle" font-size="20" font-weight="700" fill="#0891B2">①</text>
+        <text x="220" y="372" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">周期识别</text>
+        <text x="220" y="415" text-anchor="middle" font-size="17" fill="#64748B">宏观四象限</text>
+        <text x="220" y="442" text-anchor="middle" font-size="17" fill="#64748B">市场 risk 三档</text>
+        <text x="220" y="469" text-anchor="middle" font-size="17" fill="#64748B">谱分析 15% 权重</text>
+        <line x1="110" y1="490" x2="330" y2="490" stroke="#E2E8F0"/>
+        <text x="220" y="520" text-anchor="middle" font-size="15" fill="#475569">63 / 126 / 252 日</text>
+        <text x="220" y="545" text-anchor="middle" font-size="15" fill="#475569">多窗口多数投票</text>
+        <rect x="110" y="570" width="220" height="88" rx="10" fill="#F0FDFA"/>
+        <text x="220" y="600" text-anchor="middle" font-size="14" font-weight="600" fill="#0F766E">→ trade_mode</text>
+        <text x="220" y="625" text-anchor="middle" font-size="13" fill="#64748B">left · right · blend</text>
+        <text x="220" y="648" text-anchor="middle" font-size="13" fill="#64748B">股 20%~80% 阶梯</text>
+
+        <!-- ② -->
+        <rect x="390" y="320" width="280" height="520" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <rect x="390" y="320" width="280" height="8" rx="4" fill="#0891B2"/>
+        <circle cx="440" cy="375" r="26" fill="#ECFEFF" stroke="#0891B2" stroke-width="2"/>
+        <text x="440" y="383" text-anchor="middle" font-size="20" font-weight="700" fill="#0891B2">②</text>
+        <text x="530" y="372" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">双轨选股</text>
+        <rect x="420" y="395" width="110" height="58" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+        <text x="475" y="422" text-anchor="middle" font-size="15" font-weight="700" fill="#047857">左侧</text>
+        <text x="475" y="442" text-anchor="middle" font-size="12" fill="#059669">价值+超跌</text>
+        <rect x="540" y="395" width="110" height="58" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+        <text x="595" y="422" text-anchor="middle" font-size="15" font-weight="700" fill="#C2410C">右侧</text>
+        <text x="595" y="442" text-anchor="middle" font-size="12" fill="#EA580C">突破+趋势</text>
+        <text x="530" y="480" text-anchor="middle" font-size="15" fill="#64748B">blend 固定 50/50</text>
+        <line x1="420" y1="500" x2="640" y2="500" stroke="#E2E8F0"/>
+        <text x="530" y="530" text-anchor="middle" font-size="15" fill="#475569">Top30 · ≥8 行业</text>
+        <text x="530" y="555" text-anchor="middle" font-size="15" fill="#475569">单行业 ≤25%</text>
+        <text x="530" y="590" text-anchor="middle" font-size="14" fill="#64748B">检查：左20 / 右5 / 混10 日</text>
+        <text x="530" y="615" text-anchor="middle" font-size="14" fill="#64748B">条件未达可不调仓</text>
+
+        <!-- ③ -->
+        <rect x="700" y="320" width="280" height="520" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <rect x="700" y="320" width="280" height="8" rx="4" fill="#8B5CF6"/>
+        <circle cx="750" cy="375" r="26" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+        <text x="750" y="383" text-anchor="middle" font-size="20" font-weight="700" fill="#8B5CF6">③</text>
+        <text x="840" y="372" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">差异化风控</text>
+        <text x="840" y="415" text-anchor="middle" font-size="17" fill="#64748B">日频强制止损</text>
+        <text x="840" y="442" text-anchor="middle" font-size="17" fill="#64748B">T+1 开盘执行</text>
+        <rect x="730" y="465" width="220" height="52" rx="8" fill="#ECFDF5"/>
+        <text x="840" y="492" text-anchor="middle" font-size="14" font-weight="600" fill="#047857">左 -12% · 不加仓</text>
+        <text x="840" y="510" text-anchor="middle" font-size="12" fill="#059669">120 日时间止损</text>
+        <rect x="730" y="528" width="220" height="68" rx="8" fill="#FFF7ED"/>
+        <text x="840" y="555" text-anchor="middle" font-size="14" font-weight="600" fill="#C2410C">右 -6% · 移动止盈</text>
+        <text x="840" y="575" text-anchor="middle" font-size="12" fill="#EA580C">确认突破加仓 · 禁追高</text>
+        <text x="840" y="620" text-anchor="middle" font-size="14" fill="#DC2626" font-weight="600">突破价 +5% 护栏</text>
+
+        <!-- ④ -->
+        <rect x="1010" y="320" width="280" height="520" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <rect x="1010" y="320" width="280" height="8" rx="4" fill="#0891B2"/>
+        <circle cx="1060" cy="375" r="26" fill="#ECFEFF" stroke="#0891B2" stroke-width="2"/>
+        <text x="1060" y="383" text-anchor="middle" font-size="20" font-weight="700" fill="#0891B2">④</text>
+        <text x="1150" y="372" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">合规回测</text>
+        <text x="1150" y="415" text-anchor="middle" font-size="17" fill="#64748B">成分股 PIT 快照</text>
+        <text x="1150" y="442" text-anchor="middle" font-size="17" fill="#64748B">财报 +45 日滞后</text>
+        <text x="1150" y="469" text-anchor="middle" font-size="17" fill="#64748B">指标 shift(1)</text>
+        <rect x="1040" y="490" width="220" height="120" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="1150" y="522" text-anchor="middle" font-size="14" font-weight="600" fill="#334155">config 固定参数</text>
+        <text x="1150" y="548" text-anchor="middle" font-size="13" fill="#64748B">禁止全样本寻优</text>
+        <text x="1150" y="572" text-anchor="middle" font-size="13" fill="#64748B">IS 2010-18 · OOS 2019+</text>
+        <text x="1150" y="596" text-anchor="middle" font-size="13" fill="#64748B">Walk-Forward 5+1 年</text>
+
+        <!-- ⑤ -->
+        <rect x="1320" y="320" width="200" height="520" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <rect x="1320" y="320" width="200" height="8" rx="4" fill="#8B5CF6"/>
+        <circle cx="1370" cy="375" r="26" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+        <text x="1370" y="383" text-anchor="middle" font-size="20" font-weight="700" fill="#8B5CF6">⑤</text>
+        <text x="1420" y="372" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">工程交付</text>
+        <text x="1420" y="420" text-anchor="middle" font-size="15" fill="#64748B">data/ regime/</text>
+        <text x="1420" y="448" text-anchor="middle" font-size="15" fill="#64748B">factors/ portfolio/</text>
+        <text x="1420" y="476" text-anchor="middle" font-size="15" fill="#64748B">backtest/</text>
+        <rect x="1340" y="500" width="160" height="100" rx="10" fill="url(#topBar)"/>
+        <text x="1420" y="545" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">run_backtest</text>
+        <text x="1420" y="570" text-anchor="middle" font-size="12" fill="#CFFAFE">.py CLI</text>
+        <text x="1420" y="630" text-anchor="middle" font-size="13" fill="#475569">净值 · 周期</text>
+        <text x="1420" y="655" text-anchor="middle" font-size="13" fill="#475569">行业 · 止损日志</text>
+        <text x="1420" y="690" text-anchor="middle" font-size="12" fill="#94A3B8">模式/谱/调仓消融</text>
+      </g>
+
+      <!-- 底栏 keywords -->
+      <g transform="translate(80, 860)">
+        <rect x="0" y="-28" width="72" height="28" rx="14" fill="#ECFEFF" stroke="#A5F3FC"/>
+        <text x="36" y="-9" text-anchor="middle" font-size="12" font-weight="500" fill="#0891B2">AKShare</text>
+        <rect x="82" y="-28" width="56" height="28" rx="14" fill="#ECFEFF" stroke="#A5F3FC"/>
+        <text x="110" y="-9" text-anchor="middle" font-size="12" font-weight="500" fill="#0891B2">PIT</text>
+        <rect x="148" y="-28" width="64" height="28" rx="14" fill="#F5F3FF" stroke="#DDD6FE"/>
+        <text x="180" y="-9" text-anchor="middle" font-size="12" font-weight="500" fill="#7C3AED">511010</text>
+        <rect x="222" y="-28" width="88" height="28" rx="14" fill="#F5F3FF" stroke="#DDD6FE"/>
+        <text x="266" y="-9" text-anchor="middle" font-size="12" font-weight="500" fill="#7C3AED">防过拟合</text>
+      </g>
+      <text x="1520" y="878" text-anchor="end" font-size="13" fill="#94A3B8">16:9 信息封面 · article-infographic-cover</text>
+    </svg>
+  </div>
+
+  <div style="position:fixed;top:12px;right:12px;z-index:9999">
+    <button onclick="exportPng()" style="padding:8px 16px;background:#1f6feb;color:#fff;border:none;border-radius:8px;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.18)">导出 PNG</button>
+  </div>
+  <script>
+  function exportPng(){
+    var svg=document.querySelector('svg');
+    if(!svg){alert('未找到 SVG');return;}
+    var vb=svg.viewBox&&svg.viewBox.baseVal;
+    var w=vb&&vb.width?vb.width:1600;
+    var h=vb&&vb.height?vb.height:900;
+    var scale=2.5;
+    var canvas=document.createElement('canvas');
+    canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
+    var ctx=canvas.getContext('2d');
+    ctx.setTransform(scale,0,0,scale,0,0);
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
+    var ser=new XMLSerializer();
+    var svgText=ser.serializeToString(svg);
+    if(!/xmlns=/.test(svgText))svgText=svgText.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
+    var blob=new Blob([svgText],{type:'image/svg+xml;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var img=new Image();
+    img.onload=function(){
+      ctx.drawImage(img,0,0,w,h);
+      URL.revokeObjectURL(url);
+      var a=document.createElement('a');
+      a.download='article-cover-'+Date.now()+'.png';
+      canvas.toBlob(function(b){a.href=URL.createObjectURL(b);a.click();});
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);alert('导出失败');};
+    img.src=url;
+  }
+  </script>
+</body>
+</html>
